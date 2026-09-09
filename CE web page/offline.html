@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Offline - Connoisseur Enterprises</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            background-color: #f6f5f2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            font-family: 'Inter', sans-serif;
+            text-align: center;
+        }
+
+        .offline-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            max-width: 650px;
+            padding: 20px;
+        }
+
+        /* Signal & Slash Animation Setup */
+        .offline-icon {
+            margin-bottom: 30px;
+        }
+
+        .signal-dot {
+            animation: pulse-fade 3.5s infinite;
+        }
+        
+        .signal-inner {
+            animation: pulse-fade 3.5s infinite 0.2s;
+        }
+        
+        .signal-outer {
+            animation: pulse-fade 3.5s infinite 0.4s;
+        }
+
+        /* Slash draws across after the signal pulses */
+        .slash-line {
+            stroke-dasharray: 95;
+            stroke-dashoffset: 95;
+            animation: draw-slash 3.5s infinite;
+        }
+
+        @keyframes pulse-fade {
+            0%, 5% { opacity: 0; }
+            15%, 70% { opacity: 1; }
+            80%, 100% { opacity: 0; }
+        }
+
+        @keyframes draw-slash {
+            0%, 35% { stroke-dashoffset: 95; opacity: 1; }
+            45%, 70% { stroke-dashoffset: 0; opacity: 1; }
+            80%, 100% { stroke-dashoffset: 0; opacity: 0; }
+        }
+
+        .label {
+            color: #c39c50;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            color: #111111;
+            margin-bottom: 20px;
+            font-weight: 500;
+            margin-top: 0;
+        }
+
+        p {
+            color: #555555;
+            font-size: 1.05rem;
+            line-height: 1.6;
+            margin-bottom: 40px;
+            max-width: 580px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background-color: #111111;
+            color: #ffffff;
+            border: 1px solid #111111;
+        }
+
+        .btn:hover {
+            background-color: #333333;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="offline-container">
+        
+        <!-- Broadcast Signal SVG with Slash -->
+        <svg class="offline-icon" width="90" height="90" viewBox="0 0 100 100">
+            <g stroke="#111111" stroke-width="6" stroke-linecap="round" fill="none">
+                
+                <!-- Center Dot -->
+                <circle class="signal-dot" cx="50" cy="50" r="5" fill="#111111" stroke="none" />
+                
+                <!-- Inner Signal Waves -->
+                <g class="signal-inner">
+                    <path d="M 36 34 A 23 23 0 0 0 36 66" />
+                    <path d="M 64 34 A 23 23 0 0 1 64 66" />
+                </g>
+                
+                <!-- Outer Signal Waves -->
+                <g class="signal-outer">
+                    <path d="M 23 21 A 41 41 0 0 0 23 79" />
+                    <path d="M 77 21 A 41 41 0 0 1 77 79" />
+                </g>
+
+                <!-- Diagonal Slash -->
+                <line class="slash-line" x1="22" y1="18" x2="82" y2="78" stroke-width="7" />
+                
+            </g>
+        </svg>
+
+        <span class="label">Connection Lost</span>
+        
+        <h1>You're currently offline.</h1>
+        
+        <p>Your path to our servers is currently fragmented. Check your network infrastructure and we'll automatically reconnect once established.</p>
+        
+        <a href="index.html" class="btn">Try Again</a>
+    </div>
+
+</body>
+</html>

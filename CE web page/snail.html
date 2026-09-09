@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Slow Connection - Connoisseur Enterprises</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            background-color: #f6f5f2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            font-family: 'Inter', sans-serif;
+            text-align: center;
+        }
+
+        .slow-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            max-width: 600px;
+            padding: 20px;
+        }
+
+        /* Snail Animation: Slow back-and-forth movement */
+        .snail-icon {
+            margin-bottom: 25px;
+            animation: sluggish-move 5s ease-in-out infinite;
+        }
+
+        @keyframes sluggish-move {
+            0% { transform: translateX(-20px); }
+            50% { transform: translateX(20px); }
+            100% { transform: translateX(-20px); }
+        }
+
+        .label {
+            color: #c39c50;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            color: #111111;
+            margin-bottom: 20px;
+            font-weight: 500;
+            margin-top: 0;
+        }
+
+        p {
+            color: #555555;
+            font-size: 1rem;
+            line-height: 1.6;
+            margin-bottom: 40px;
+            max-width: 550px;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-dark {
+            background-color: #111111;
+            color: #ffffff;
+            border: 1px solid #111111;
+        }
+
+        .btn-dark:hover {
+            background-color: #333333;
+        }
+
+        .btn-light {
+            background-color: #ffffff;
+            color: #111111;
+            border: 1px solid #d1d1d1;
+        }
+
+        .btn-light:hover {
+            background-color: #ebebeb;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="slow-container">
+        <!-- Custom Snail SVG matching your design -->
+        <svg class="snail-icon" width="90" height="90" viewBox="0 0 100 100">
+            <!-- Antennae -->
+            <line x1="68" y1="42" x2="73" y2="28" stroke="#4a3623" stroke-width="3" stroke-linecap="round"/>
+            <line x1="62" y1="43" x2="60" y2="30" stroke="#4a3623" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="73" cy="28" r="3.5" fill="#c39c50" stroke="#4a3623" stroke-width="2"/>
+            <circle cx="60" cy="30" r="3.5" fill="#c39c50" stroke="#4a3623" stroke-width="2"/>
+            
+            <!-- Body -->
+            <path d="M 22 75 Q 40 85, 62 75 Q 75 70, 72 50 Q 70 42, 65 44 Q 58 48, 62 60 Q 55 68, 40 68 Q 28 68, 22 75 Z" fill="#bfa37b" stroke="#4a3623" stroke-width="3" stroke-linejoin="round"/>
+            
+            <!-- Shell -->
+            <circle cx="45" cy="55" r="18" fill="#e8c396" stroke="#4a3623" stroke-width="3" />
+            
+            <!-- Shell Spiral -->
+            <path d="M 45 55 Q 52 48, 56 55 Q 56 63, 45 63 Q 37 59, 41 51 Q 45 47, 49 51" fill="none" stroke="#4a3623" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+
+        <span class="label">Slow Connection</span>
+        
+        <h1>This is taking a little longer.</h1>
+        
+        <p>Your internet connection is responding slower than anticipated. We are still hard at work executing the visual design layout.</p>
+        
+        <div class="button-group">
+            <a href="#" class="btn btn-dark">Continue Waiting</a>
+            <a href="index.html" class="btn btn-light">Try Again</a>
+        </div>
+    </div>
+
+</body>
+</html>

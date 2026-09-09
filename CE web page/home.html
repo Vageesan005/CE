@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connoisseur Enterprises</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* SMOOTH SCROLLING ADDED HERE */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Base Styles & Variables */
+        :root {
+            --bg-light: #f6f5f2;
+            --bg-white: #ffffff;
+            --bg-dark: #151515;
+            --text-dark: #111111;
+            --text-gray: #555555;
+            --text-light: #ffffff;
+            --accent-gold: #c39c50;
+            --border-light: #e5e5e5;
+            --border-dark: #333333;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        .section-label {
+            color: var(--accent-gold);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .btn-dark {
+            background-color: var(--text-dark);
+            color: var(--text-light);
+            border: 1px solid var(--text-dark);
+        }
+        .btn-light {
+            background-color: transparent;
+            color: var(--text-dark);
+            border: 1px solid var(--border-light);
+        }
+
+        /* Navbar */
+        header {
+            padding: 30px 0;
+        }
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-weight: 800;
+            font-size: 1.2rem;
+            text-transform: uppercase;
+        }
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-gray);
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            transition: color 0.3s ease;
+        }
+        .nav-links a:hover {
+            color: var(--text-dark);
+        }
+        
+        /* Hero Section */
+        .hero {
+            padding: 60px 0;
+        }
+        .hero-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 50px;
+        }
+        .hero-title {
+            flex: 1;
+        }
+        .hero-title h1 {
+            font-size: 4.5rem;
+            line-height: 1.1;
+            font-weight: 700;
+        }
+        .hero-title h1 span {
+            color: var(--accent-gold);
+        }
+        .hero-desc {
+            flex: 1;
+            max-width: 450px;
+            margin-left: 50px;
+            padding-top: 20px;
+        }
+        .hero-desc p {
+            font-size: 1.1rem;
+            color: var(--text-gray);
+            margin-bottom: 30px;
+        }
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+        }
+        .hero-image {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+        }
+
+        /* Who We Are Section */
+        .who-we-are {
+            padding: 100px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+        .who-text {
+            flex: 1;
+            max-width: 500px;
+        }
+        .who-text h2 {
+            font-size: 3rem;
+            line-height: 1.2;
+            margin-bottom: 30px;
+        }
+        .who-text p {
+            color: var(--text-gray);
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+        .who-cards {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 30px;
+            position: relative;
+        }
+        .stat-card {
+            background: var(--bg-white);
+            padding: 40px;
+            border-radius: 8px;
+            width: 320px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+            border: 1px solid var(--border-light);
+        }
+        .stat-card:nth-child(2) {
+            margin-right: -50px;
+        }
+        .stat-card h3 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        .stat-card p {
+            color: var(--text-gray);
+            font-size: 0.95rem;
+        }
+
+        /* Capabilities Section */
+        .capabilities {
+            padding: 100px 0;
+        }
+        .cap-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 60px;
+        }
+        .cap-header h2 {
+            font-size: 3rem;
+        }
+        .cap-header p {
+            max-width: 400px;
+            color: var(--text-gray);
+        }
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+        .service-card {
+            background: var(--bg-light);
+            border: 1px solid var(--border-light);
+            padding: 40px 30px;
+            border-radius: 8px;
+            position: relative;
+        }
+        .service-number {
+            color: var(--accent-gold);
+            font-weight: 700;
+            margin-bottom: 20px;
+            display: block;
+        }
+        .service-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+        }
+        .service-card p {
+            color: var(--text-gray);
+            font-size: 0.95rem;
+        }
+        .service-arrow {
+            position: absolute;
+            top: 40px;
+            right: 30px;
+            font-size: 1.2rem;
+            color: var(--text-dark);
+        }
+
+        /* Case Studies Section */
+        .case-studies {
+            padding: 100px 0;
+        }
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+            margin-top: 60px;
+        }
+        .portfolio-img {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+        }
+
+        /* Methodology Section */
+        .methodology {
+            padding: 100px 0 150px;
+        }
+        .process-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+            margin-top: 60px;
+            position: relative;
+        }
+        .process-grid::before {
+            content: '';
+            position: absolute;
+            top: 10px;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background: var(--border-light);
+            z-index: 1;
+        }
+        .process-step {
+            position: relative;
+            z-index: 2;
+            padding-top: 30px;
+        }
+        .process-step::before {
+            content: '';
+            position: absolute;
+            top: 6px;
+            left: 0;
+            width: 8px;
+            height: 8px;
+            background: var(--border-light);
+            border-radius: 50%;
+        }
+        .process-step .num {
+            color: var(--accent-gold);
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            display: block;
+        }
+        .process-step h3 {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+        }
+        .process-step p {
+            color: var(--text-gray);
+            font-size: 0.95rem;
+        }
+
+        /* Trusted Partners */
+        .partners {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            padding: 80px 0;
+        }
+        .partners h2 {
+            font-size: 2.5rem;
+            margin-bottom: 60px;
+        }
+        .partners-grid {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .partner-city {
+            text-align: center;
+        }
+        .partner-city img {
+            height: 80px;
+            margin-bottom: 15px;
+        }
+        .partner-city span {
+            color: var(--accent-gold);
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        /* Testimonial & CTA */
+        .testimonial {
+            padding: 100px 0;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .quote-icon {
+            color: var(--accent-gold);
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+        .testimonial blockquote {
+            font-size: 1.8rem;
+            font-weight: 500;
+            line-height: 1.4;
+            margin-bottom: 30px;
+        }
+        .author-name {
+            font-weight: 700;
+            font-size: 0.9rem;
+            display: block;
+        }
+        .author-title {
+            color: var(--text-gray);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+        }
+
+        .cta-section {
+            background-color: var(--bg-white);
+            padding: 100px 0;
+            text-align: center;
+            border-top: 1px solid var(--border-light);
+        }
+        .cta-section h2 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+        }
+        .cta-section p {
+            color: var(--text-gray);
+            max-width: 600px;
+            margin: 0 auto 40px;
+            font-size: 1.1rem;
+        }
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            padding: 80px 0 40px;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1.5fr 2fr 1fr;
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+        .footer-col h4 {
+            color: var(--accent-gold);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+        }
+        .footer-col p, .footer-col a {
+            color: #aaaaaa;
+            font-size: 0.95rem;
+            text-decoration: none;
+            margin-bottom: 10px;
+            display: block;
+        }
+        .footer-col a:hover {
+            color: var(--text-light);
+        }
+        .footer-logo {
+            font-size: 1.2rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .footer-logo span {
+            color: var(--accent-gold);
+        }
+        .footer-bottom {
+            border-top: 1px solid var(--border-dark);
+            padding-top: 30px;
+            display: flex;
+            justify-content: space-between;
+            color: #aaaaaa;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header added ID "top" for the back-to-top button -->
+    <header class="container" id="top">
+        <nav>
+            <div class="logo">CONNOISSEUR ENTERPRISES <span style="color:var(--accent-gold)">•</span></div>
+            <div class="nav-links">
+                <!-- Links updated with specific IDs -->
+                <a href="#process">Process</a>
+                <a href="#services">Services</a>
+                <a href="#portfolio">Portfolio</a>
+                <a href="#clients">Clients</a>
+                <a href="#about">About</a>
+            </div>
+            <!-- Links to the footer -->
+            <a href="#contact" class="btn btn-light" style="border-radius: 50px;">GET IN TOUCH ➔</a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero container">
+        <div class="hero-top">
+            <div class="hero-title">
+                <span class="section-label">Exhibition Design & Brand Environments</span>
+                <h1>Crafted to command <br><span>attention.</span></h1>
+            </div>
+            <div class="hero-desc">
+                <p>We design, fabricate, and execute premium exhibition stalls, high-end brand environments, and corporate events that make your brand impossible to ignore.</p>
+                <div class="hero-buttons">
+                    <a href="#portfolio" class="btn btn-dark">View Our Work ➔</a>
+                    <a href="#contact" class="btn btn-light">Get in Touch</a>
+                </div>
+            </div>
+        </div>
+        <img src="images/Gemini_Generated_Image_vozovovozovovozo.png" alt="Exhibition Hall" class="hero-image">
+    </section>
+
+    <!-- Who We Are Section with ID "about" -->
+    <section id="about" class="who-we-are container">
+        <div class="who-text">
+            <span class="section-label">Who We Are</span>
+            <h2>A studio that designs, builds, and delivers.</h2>
+            <p>Connoisseur Enterprises is a premier multi-service exhibition stall architecture, branding, fabrication, and execution company. Based in Mumbai with global reach, we provide end-to-end design and on-site engineering services.</p>
+            <p>We blend rigorous spatial layouts with premium material craft to construct environments that physically represent your core commercial ambitions.</p>
+        </div>
+        <div class="who-cards">
+            <div class="stat-card">
+                <span class="section-label">Delivered</span>
+                <h3>200+</h3>
+                <p>Stalls designed and successfully fabricated internationally.</p>
+            </div>
+            <div class="stat-card">
+                <span class="section-label">Coverage</span>
+                <h3>Pan India</h3>
+                <p>Flawless execution network spanning all major cities and global hubs.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Capabilities Section with ID "services" -->
+    <section id="services" class="capabilities container">
+        <div class="cap-header">
+            <div>
+                <span class="section-label">Capabilities</span>
+                <h2>What We Do</h2>
+            </div>
+            <p>An integrated production agency delivering modular architectures, dynamic visual content, and immaculate raw fabrications.</p>
+        </div>
+        <div class="services-grid">
+            <div class="service-card">
+                <span class="service-number">01</span>
+                <span class="service-arrow">↗</span>
+                <h3>Exhibition Stall Design & Fabrication</h3>
+                <p>Bespoke custom-built wooden, metal, and modular stalls engineered to align flawlessly with corporate identity guidelines.</p>
+            </div>
+            <div class="service-card">
+                <span class="service-number">02</span>
+                <span class="service-arrow">↗</span>
+                <h3>Brand Environment Design</h3>
+                <p>Permanent brand spaces, architectural interior buildouts, and visual merchandising setups that convey status and values.</p>
+            </div>
+            <div class="service-card">
+                <span class="service-number">03</span>
+                <span class="service-arrow">↗</span>
+                <h3>Event Management & Execution</h3>
+                <p>Seamless turn-key project management for upscale expos, product showcases, VIP experiences, and conventions.</p>
+            </div>
+            <div class="service-card">
+                <span class="service-number">04</span>
+                <span class="service-arrow">↗</span>
+                <h3>Corporate Conferences & Launches</h3>
+                <p>Technically advanced stage architectures, high-fidelity AV layout configuration, and pristine floor execution.</p>
+            </div>
+            <div class="service-card">
+                <span class="service-number">05</span>
+                <span class="service-arrow">↗</span>
+                <h3>Retail & Display Installations</h3>
+                <p>Point of sale (POS) architectural displays, promotional backdrops, and interactive physical touchpoints.</p>
+            </div>
+            <div class="service-card">
+                <span class="service-number">06</span>
+                <span class="service-arrow">↗</span>
+                <h3>360° Brand Activations</h3>
+                <p>Multi-layered experiential pop-ups, immersive visual corridors, and highly engaging consumer setups.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Case Studies Section with ID "portfolio" -->
+    <section id="portfolio" class="case-studies container">
+        <div class="cap-header">
+            <div>
+                <span class="section-label">Case Studies</span>
+                <h2>Process Like</h2>
+            </div>
+            <p>A curated portfolio of custom exhibition stalls and structural installations built for global market leaders.</p>
+        </div>
+        <div class="portfolio-grid">
+            <img src="https://placehold.co/600x400/e0e0e0/333333?text=Portfolio+Image+1" alt="Process 1" class="portfolio-img">
+            <img src="https://placehold.co/600x400/e0e0e0/333333?text=Portfolio+Image+2" alt="Process 2" class="portfolio-img">
+            <img src="https://placehold.co/600x400/e0e0e0/333333?text=Portfolio+Image+3" alt="Process 3" class="portfolio-img">
+            <img src="https://placehold.co/600x400/e0e0e0/333333?text=Portfolio+Image+4" alt="Process 4" class="portfolio-img">
+        </div>
+    </section>
+
+    <!-- Methodology Section with ID "process" -->
+    <section id="process" class="methodology container">
+        <span class="section-label">Methodology</span>
+        <h2>Our Execution Process</h2>
+        <div class="process-grid">
+            <div class="process-step">
+                <span class="num">01</span>
+                <h3>Brief & Strategy</h3>
+                <p>Analyzing spatial guidelines, brand goals, commercial parameters, and primary positioning goals.</p>
+            </div>
+            <div class="process-step">
+                <span class="num">02</span>
+                <h3>Concept & Design</h3>
+                <p>Producing photorealistic 3D architectural renders, material guidelines, and visual floor designs.</p>
+            </div>
+            <div class="process-step">
+                <span class="num">03</span>
+                <h3>Fabrication & Build</h3>
+                <p>In-house modular woodworking, metal fabrication, and branding output under structural engineering standards.</p>
+            </div>
+            <div class="process-step">
+                <span class="num">04</span>
+                <h3>On-Site Execution</h3>
+                <p>Fastidious turn-key assembly, lighting integration, structural checks, and seamless handover.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Partners Section with ID "clients" -->
+    <section id="clients" class="partners">
+        <div class="container">
+            <span class="section-label">Trusted Partners</span>
+            <h2>Trusted by brands that demand precision</h2>
+            <div class="partners-grid">
+                <div class="partner-city">
+                    <img src="https://placehold.co/100x80/151515/c39c50?text=Icon" alt="Chennai">
+                    <br><span>CHENNAI</span>
+                </div>
+                <div class="partner-city">
+                    <img src="https://placehold.co/100x80/151515/c39c50?text=Icon" alt="Mumbai">
+                    <br><span>MUMBAI</span>
+                </div>
+                <div class="partner-city">
+                    <img src="https://placehold.co/100x80/151515/c39c50?text=Icon" alt="New Delhi">
+                    <br><span>NEW DELHI</span>
+                </div>
+                <div class="partner-city">
+                    <img src="https://placehold.co/100x80/151515/c39c50?text=Icon" alt="Kolkata">
+                    <br><span>KOLKATA</span>
+                </div>
+                <div class="partner-city">
+                    <img src="https://placehold.co/100x80/151515/c39c50?text=Icon" alt="Hyderabad">
+                    <br><span>HYDERABAD</span>
+                </div>
+                <div class="partner-city">
+                    <img src="https://placehold.co/100x80/151515/c39c50?text=Icon" alt="Bangalore">
+                    <br><span>BANGALORE</span>
+                </div>
+                <div class="partner-city">
+                    <img src="https://placehold.co/100x80/151515/c39c50?text=Icon" alt="Coimbatore">
+                    <br><span>COIMBATORE</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonial Section -->
+    <section class="testimonial container">
+        <div class="quote-icon">❞</div>
+        <blockquote>"Connoisseur Enterprises has delivered over fifteen custom pavilions for our group. Their architectural design standard, flawless modular woodwork, and immaculate structural on-site handover is unmatched."</blockquote>
+        <span class="author-name">Peter L</span>
+        <span class="author-title">Director of Operations</span>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <span class="section-label">Start a Project</span>
+            <h2>Let's build something <br>remarkable</h2>
+            <p>Partner with us to create premium architectural structures and bespoke environments tailored to drive concrete brand growth.</p>
+            <div class="cta-buttons">
+                <a href="#contact" class="btn btn-dark">Explore ➔</a>
+                <a href="#portfolio" class="btn btn-light">View Portfolio</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer with ID "contact" -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="footer-logo"><span>•</span> CONNOISSEUR</div>
+                    <p>High-end exhibition stall design, fabrication, and structural execution services globally.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Inquiries</h4>
+                    <a href="mailto:connoisseur.events.expo@gmail.com">connoisseur.events.expo@gmail.com</a>
+                    <br>
+                    <p>91+ 9344995183</p>
+                    <p>91+ 9445605183</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Chennai Address</h4>
+                    <p>13, Udhaya Nagar Ext, Kaviya Garden, Porur Chennai -600116</p>
+                    <br>
+                    <h4>Service Will Be Provided</h4>
+                    <p>Coimbatore, Mumbai, Delhi, Kolkata, Hyderabad, Bangalore, Kochi</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Social</h4>
+                    <a href="#">Instagram</a>
+                    <a href="#">LinkedIn</a>
+                    <a href="#">Facebook</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 Connoisseur Enterprises Inc. All rights reserved.</p>
+                <!-- Back to top button linked to the #top ID -->
+                <a href="#top" style="color:#aaaaaa; text-decoration:none;">Back to top ↑</a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

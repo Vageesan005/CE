@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loading - Connoisseur Enterprises</title>
+    <!-- Importing Inter for standard text and Playfair Display for the elegant serif heading -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        /* Base Page Styles to perfectly center everything */
+        body {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            background-color: #f6f5f2; /* Matches your off-white background */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            font-family: 'Inter', sans-serif;
+            text-align: center;
+        }
+
+        .loading-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            max-width: 650px;
+            padding: 20px;
+        }
+
+        /* 
+         * THE ANIMATION CODE 
+         * This creates the smooth, infinite spinning effect 
+         */
+        .spinner {
+            margin-bottom: 35px;
+            animation: spin 1.2s linear infinite;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Typography Styles */
+        .label {
+            color: #c39c50; /* The gold accent color */
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif; /* Elegant serif font from the design */
+            font-size: 2.8rem;
+            color: #111111;
+            margin-bottom: 20px;
+            font-weight: 500;
+            margin-top: 0;
+        }
+
+        p {
+            color: #555555;
+            font-size: 1.05rem;
+            line-height: 1.6;
+            margin: 0;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="loading-container">
+        <!-- SVG used to create the precise, scalable black arc from your design -->
+        <svg class="spinner" width="70" height="70" viewBox="0 0 50 50">
+            <path d="M 25 5 A 20 20 0 0 1 45 25" fill="none" stroke="#111111" stroke-width="4.5" stroke-linecap="round"/>
+        </svg>
+
+        <span class="label">Initializing Environment</span>
+        
+        <h1>Preparing something remarkable.</h1>
+        
+        <p>We are loading the architectural environment. This will only take a brief moment as we build<br>out the spatial canvas.</p>
+    </div>
+
+</body>
+</html>
